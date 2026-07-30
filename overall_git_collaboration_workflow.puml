@@ -1,0 +1,291 @@
+@startuml
+title Overall Git Collaboration Workflow
+
+' left to right direction
+' skinparam shadowing false
+' skinparam activity {
+'     BackgroundColor White
+'     BorderColor Black
+'     DiamondBackgroundColor #FFF2CC
+'     DiamondBorderColor Black
+' }
+
+start
+
+:Clone repository (One Time);
+note right
+Purpose:
+Download the shared repository
+to each developer's laptop
+end note
+
+:Configure Git user (One Time);
+note right
+Purpose:
+Ensure every commit records
+the correct developer identity
+end note
+
+:Configure GitHub Branch Protection (Optional);
+note right
+Purpose:
+Protect the main branch by
+requiring Pull Requests,
+CI checks and preventing
+force pushes
+end note
+
+partition "User A (Daily Developer)" {
+    :Start work day;
+    note right
+    Purpose:
+    Begin daily development
+    using the latest repository state
+    end note
+
+    :Checkout main (git checkout main);
+    note right
+    Purpose:
+    Switch to the stable branch
+    end note
+
+    :Pull latest changes (git pull --ff-only origin main);
+    note right
+    Purpose:
+    Synchronize with GitHub
+    before starting work
+    end note
+
+    :Create feature branch (git checkout -b feat/A-topic);
+    note right
+    Purpose:
+    Isolate today's work
+    from the main branch
+    end note
+
+    :Develop feature;
+    note right
+    Purpose:
+    Implement code changes
+    end note
+
+    :Commit locally (git add + git commit);
+    note right
+    Purpose:
+    Save progress with
+    meaningful commit history
+    end note
+
+    :Push feature branch (git push -u origin feat/A-topic);
+    note right
+    Purpose:
+    Back up work and prepare
+    for collaboration
+    end note
+
+    :Open Pull Request;
+    note right
+    Purpose:
+    Request review before
+    merging into main
+    end note
+
+    :CI Checks & Review;
+    note right
+    Purpose:
+    Validate quality,
+    build and tests
+    end note
+
+    if (Approved?) then (Yes)
+        :Merge PR;
+        note right
+        Purpose:
+        Safely integrate the
+        feature into main
+        end note
+
+        :Delete feature branch;
+        note right
+        Purpose:
+        Keep repository clean
+        end note
+    else (No)
+        :Address review feedback;
+        note right
+        Purpose:
+        Implement requested changes
+        and update the same branch
+        end note
+    endif
+}
+
+partition "User B (Weekly Developer)" {
+    :Start work week;
+    note right
+    Purpose:
+    Begin weekly development
+    end note
+
+    :Checkout main (git checkout main);
+    note right
+    Purpose:
+    Switch to the latest
+    stable branch
+    end note
+
+    :Pull latest changes (git pull --ff-only origin main);
+    note right
+    Purpose:
+    Download User A's
+    latest changes
+    end note
+
+    :Create feature branch (git checkout -b feat/B-topic);
+    note right
+    Purpose:
+    Keep weekly work isolated
+    end note
+
+    :Develop during week;
+    note right
+    Purpose:
+    Implement feature over
+    multiple sessions
+    end note
+
+    :Commit frequently;
+    note right
+    Purpose:
+    Maintain small,
+    recoverable commits
+    end note
+
+    :Push backup branch regularly (git push);
+    note right
+    Purpose:
+    Protect work against
+    device failure
+    end note
+
+    :Before final PR;
+    note right
+    Purpose:
+    Synchronize with the
+    latest main branch
+    end note
+
+    :Fetch latest remote (git fetch origin);
+    note right
+    Purpose:
+    Discover new commits
+    without changing local files
+    end note
+
+    if (main changed?) then (Yes)
+        :Rebase or Merge latest main;
+        note right
+        Purpose:
+        Integrate User A's work
+        before submitting
+        end note
+
+        if (Conflicts?) then (Yes)
+            :Resolve conflicts;
+            note right
+            Purpose:
+            Combine both developers'
+            changes correctly
+            end note
+
+            :Continue rebase (git rebase --continue);
+            note right
+            Purpose:
+            Finish applying
+            remaining commits
+            end note
+        endif
+    endif
+
+    :Run tests;
+    note right
+    Purpose:
+    Verify application
+    still works correctly
+    end note
+
+    :Push updated branch;
+    note right
+    Purpose:
+    Publish the latest
+    feature branch
+    end note
+
+    note right
+    Optional:
+    If a rebase rewrote commit history,
+    use:
+
+    git push --force-with-lease
+
+    Never use:
+
+    git push --force
+    end note
+
+    :Open Pull Request;
+    note right
+    Purpose:
+    Request review before
+    merging into main
+    end note
+
+    :CI Checks & Review;
+    note right
+    Purpose:
+    Validate build,
+    tests and code quality
+    end note
+
+    if (Approved?) then (Yes)
+        :Merge PR;
+        note right
+        Purpose:
+        Integrate feature
+        into main
+        end note
+
+        :Delete feature branch;
+        note right
+        Purpose:
+        Clean up completed work
+        end note
+    else (No)
+        :Address review feedback;
+        note right
+        Purpose:
+        Update the branch and
+        repeat review process
+        end note
+    endif
+}
+
+:Recovery & Best Practices;
+note right
+Purpose:
+Recover safely from mistakes
+and keep history clean
+
+Recommendations
+
+- Never commit directly to main
+- Never use git push --force
+- Prefer Pull Requests
+- Push feature branches often
+- Learn git reflog
+- Protect main with branch rules
+- Run tests before every PR
+end note
+
+stop
+@enduml
