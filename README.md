@@ -36,3 +36,29 @@ This user integrates work every day.
 | 13   | Address review feedback                                 | Incorporate requested changes.                                      | PR updated.                  | Push to the same branch.                                     |
 | 14   | Merge PR                                                | Integrate feature into `main`.                                      | `main` updated.              | Prefer Squash Merge for a clean history.                     |
 | 15   | Delete feature branch                                   | Remove completed work branch.                                       | Repository stays tidy.       | Delete both local and remote branch.                         |
+
+
+Part C – User 2 (Weekly Developer)
+
+Because this user works for longer before merging, staying in sync is especially important.
+
+
+| Step | Git Command                                             | Purpose                                       | Expected Result           | Optional Recommendation                                                                            |
+| ---- | ------------------------------------------------------- | --------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1    | `git checkout main`                                     | Start from the stable branch.                 | On local `main`.          | Do this at the start of each work session.                                                         |
+| 2    | `git pull --ff-only origin main`                        | Download User A's latest changes.             | Up-to-date `main`.        | Avoid starting from stale code.                                                                    |
+| 3    | `git checkout -b feat/B-reporting`                      | Create an isolated branch.                    | New feature branch.       | One feature per branch.                                                                            |
+| 4    | Develop throughout the week                             | Implement the feature.                        | Local changes accumulate. | Commit small logical units.                                                                        |
+| 5    | `git add .` + `git commit -m "Add feature B"`                              | Save progress locally.                        | Commits recorded.         | Commit frequently.                                                                                 |
+| 6    | `git push -u origin feat/B-reporting`                   | Back up work to GitHub.                       | Remote branch updated.    | Push daily even if the feature isn't finished.                                                     |
+| 7    | Before creating the PR: `git fetch origin`              | Check for updates from User A.                | Remote refs refreshed.    | Always fetch before final integration.                                                             |
+| 8    | `git rebase origin/main` *(or `git merge origin/main`)* | Incorporate the latest `main`.                | Branch updated.           | Use merge if you're not comfortable with rebase.                                                   |
+| 9    | Resolve conflicts *(if any)*                            | Combine both users' work.                     | Rebase/merge succeeds.    | Test carefully after conflict resolution.                                                          |
+| 10   | Run tests                                               | Confirm everything still works.               | Tests pass.               | Include integration tests if available.                                                            |
+| 11   | If rebased, `git push --force-with-lease`               | Update the rewritten branch on GitHub safely. | Remote branch updated.    | Never use plain `--force`. If you used merge instead of rebase, a normal `git push` is sufficient. |
+| 12   | Open Pull Request                                       | Request review.                               | PR created.               | Mention significant design decisions.                                                              |
+| 13   | Address feedback                                        | Update the same branch.                       | PR refreshed.             | Rebase again if `main` changed significantly.                                                      |
+| 14   | Merge PR                                                | Integrate into `main`.                        | Feature completed.        | Squash merge keeps history concise.                                                                |
+| 15   | Delete feature branch                                   | Clean up after merge.                         | Branch removed.           | Delete both remote and local copies.                                                               |
+
+
