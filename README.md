@@ -62,3 +62,31 @@ Because this user works for longer before merging, staying in sync is especially
 | 15   | Delete feature branch                                   | Clean up after merge.                         | Branch removed.           | Delete both remote and local copies.                                                               |
 
 
+## Workflow Diagram
+
+![Overall Git Collaboration Workflow](overall_git_collaboration_workflow.png)
+
+Git Merge Conflict Detected
+
+You are currently resolving a merge conflict in **main.py** between your current branch (`feat/8-reporting`) and the target branch (`main`).
+
+Your Options to Resolve
+
+You can use the shortcut links at the top of the file editor to choose one of three paths:
+
+- **Accept current change**: Keeps the geometry functions (`calculate_area`, `calculate_volume`, etc.) from your branch and discards the new finance functions.
+- **Accept incoming change**: Keeps the financial calculation functions (`calculate_total`, `calculate_total2`, etc.) from the `main` branch and discards your geometry changes.
+- **Accept both changes**: Combines both sets of functions into the file sequentially, which is likely what you want if both features are required.
+
+
+
+
+👨‍💻 Author
+Senior Lead Data Scientist | AI Systems Architect
+
+Experienced in building production-grade agentic AI systems, LLM orchestration, and enterprise cloud deployments.
+
+⭐ If You Find This Useful
+Give it a star ⭐ and feel free to connect!
+
+Questions or collaboration? I'm always open to discussing AI system architecture and best practices.
